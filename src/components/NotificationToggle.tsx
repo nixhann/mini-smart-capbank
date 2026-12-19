@@ -7,16 +7,23 @@ import {
   BellRing,
   CheckCircle2,
   Loader2,
-  Send,
   Smartphone,
   AlertTriangle,
 } from "lucide-react";
 
-const VAPID_PUBLIC_KEY = (process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? "").trim();
+function cleanVapidKey(raw: string | undefined): string {
+  return (raw ?? "")
+    .trim()
+    .replace(/['"`]/g, "")
+    .replace(/\s+/g, "");
+}
+
+const VAPID_PUBLIC_KEY = cleanVapidKey(process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY);
 
 function urlBase64ToUint8Array(base64String: string): Uint8Array<ArrayBuffer> {
-  const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
-  const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
+  const cleaned = cleanVapidKey(base64String);
+  const padding = "=".repeat((4 - (cleaned.length % 4)) % 4);
+  const base64 = (cleaned + padding).replace(/-/g, "+").replace(/_/g, "/");
   const rawData = window.atob(base64);
   const buffer = new ArrayBuffer(rawData.length);
   const outputArray = new Uint8Array(buffer);
@@ -24,6 +31,32 @@ function urlBase64ToUint8Array(base64String: string): Uint8Array<ArrayBuffer> {
     outputArray[i] = rawData.charCodeAt(i);
   }
   return outputArray;
+}
+
+function areKeysEqual(a: Uint8Array, b: Uint8Array): boolean {
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i += 1) {
+    if (a[i] !== b[i]) return false;
+  }
+  return true;
+}
+
+function formatPushError(err: unknown, fallback: string): string {
+  if (err instanceof Error) {
+    return `${err.name || "Error"}: ${err.message || fallback}`;
+  }
+  if (err && typeof err === "object" && "message" in err) {
+    const name =
+      "name" in err && typeof err.name === "string" && err.name.trim()
+        ? err.name
+        : "Error";
+    const message =
+      typeof err.message === "string" && err.message.trim()
+        ? err.message
+        : fallback;
+    return `${name}: ${message}`;
+  }
+  return fallback;
 }
 
 function isIosDevice(): boolean {
@@ -52,7 +85,7 @@ type PushSupportState =
 export function NotificationToggle() {
   const [supportState, setSupportState] = useState<PushSupportState>("checking");
   const [subscription, setSubscription] = useState<PushSubscription | null>(null);
-  const [busy, setBusy] = useState<"subscribing" | "testing" | "unsubscribing" | null>(null);
+  const [busy, setBusy] = useState<"subscribing" | "unsubscribing" | null>(null);
   const [feedback, setFeedback] = useState<{
     type: "success" | "error";
     text: string;
@@ -138,14 +171,36 @@ export function NotificationToggle() {
 
     setBusy("subscribing");
     try {
+      const applicationServerKey = urlBase64ToUint8Array(VAPID_PUBLIC_KEY);
+      if (applicationServerKey.length !== 65) {
+        throw new Error(
+          `VAPID public key harus 65 byte (terbaca ${applicationServerKey.length} byte). Periksa NEXT_PUBLIC_VAPID_PUBLIC_KEY di .env.local.`,
+        );
+      }
+
       await navigator.serviceWorker.register("/sw.js", { scope: "/" });
       const reg = await navigator.serviceWorker.ready;
 
-      let sub = await reg.pushManager.getSubscription();
+      const existing = await reg.pushManager.getSubscription();
+      let sub: PushSubscription | null = null;
+
+      if (existing) {
+        const existingKey = existing.options?.applicationServerKey;
+        const keyMatches = existingKey
+          ? areKeysEqual(new Uint8Array(existingKey), applicationServerKey)
+          : false;
+
+        if (keyMatches) {
+          sub = existing;
+        } else {
+          await existing.unsubscribe();
+        }
+      }
+
       if (!sub) {
         sub = await reg.pushManager.subscribe({
           userVisibleOnly: true,
-          applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY),
+          applicationServerKey,
         });
       }
 
@@ -167,39 +222,10 @@ export function NotificationToggle() {
         text: "Notifikasi berhasil diaktifkan di perangkat ini.",
       });
     } catch (err) {
-      const message =
-        err instanceof Error ? err.message : "Gagal mengaktifkan notifikasi.";
-      setFeedback({ type: "error", text: message });
-    } finally {
-      setBusy(null);
-    }
-  };
-
-  const handleTestNotification = async () => {
-    if (!subscription) return;
-    setFeedback(null);
-    setBusy("testing");
-
-    try {
-      const res = await fetch("/api/notify-test", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ subscription: subscription.toJSON() }),
-      });
-
-      if (!res.ok) {
-        const data = (await res.json().catch(() => null)) as { error?: string } | null;
-        throw new Error(data?.error || "Gagal mengirim notifikasi tes.");
-      }
-
       setFeedback({
-        type: "success",
-        text: "Notifikasi tes dikirim ke perangkat ini.",
+        type: "error",
+        text: formatPushError(err, "Gagal mengaktifkan notifikasi."),
       });
-    } catch (err) {
-      const message =
-        err instanceof Error ? err.message : "Gagal mengirim notifikasi tes.";
-      setFeedback({ type: "error", text: message });
     } finally {
       setBusy(null);
     }
@@ -226,9 +252,10 @@ export function NotificationToggle() {
         text: "Notifikasi di perangkat ini telah dinonaktifkan.",
       });
     } catch (err) {
-      const message =
-        err instanceof Error ? err.message : "Gagal menonaktifkan notifikasi.";
-      setFeedback({ type: "error", text: message });
+      setFeedback({
+        type: "error",
+        text: formatPushError(err, "Gagal menonaktifkan notifikasi."),
+      });
     } finally {
       setBusy(null);
     }
@@ -304,34 +331,19 @@ export function NotificationToggle() {
 
           <div className="flex items-center gap-2 sm:shrink-0">
             {subscription ? (
-              <>
-                <button
-                  type="button"
-                  onClick={handleTestNotification}
-                  disabled={busy !== null}
-                  className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-cyan-500/40 bg-cyan-500/15 px-3 py-1.5 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-500/25 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:flex-none"
-                >
-                  {busy === "testing" ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                  ) : (
-                    <Send className="h-3.5 w-3.5" />
-                  )}
-                  <span>Tes Notif</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={handleDisableNotifications}
-                  disabled={busy !== null}
-                  className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900/90 px-3 py-1.5 text-xs font-semibold text-slate-300 transition hover:border-rose-500/40 hover:bg-rose-500/15 hover:text-rose-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:flex-none"
-                >
-                  {busy === "unsubscribing" ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                  ) : (
-                    <BellOff className="h-3.5 w-3.5" />
-                  )}
-                  <span>Nonaktifkan</span>
-                </button>
-              </>
+              <button
+                type="button"
+                onClick={handleDisableNotifications}
+                disabled={busy !== null}
+                className="inline-flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900/90 px-3 py-1.5 text-xs font-semibold text-slate-300 transition hover:border-rose-500/40 hover:bg-rose-500/15 hover:text-rose-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+              >
+                {busy === "unsubscribing" ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <BellOff className="h-3.5 w-3.5" />
+                )}
+                <span>Nonaktifkan</span>
+              </button>
             ) : (
               <button
                 type="button"
