@@ -138,8 +138,8 @@ export function TrendCharts({ history, loading }: TrendChartsProps) {
               Grafik Tren Riwayat
             </h2>
             <p className="text-[11px] text-slate-400">
-              {history.length} / 30 data terakhir dari{" "}
-              <code className="font-mono text-slate-300">/history</code>
+              {history.length} / 30 titik • buffer{" "}
+              <code className="font-mono text-slate-300">/history</code> + live 3 dtk
             </p>
           </div>
         </div>
@@ -293,6 +293,11 @@ export function TrendCharts({ history, loading }: TrendChartsProps) {
                 strokeWidth={2.25}
                 fillOpacity={1}
                 fill={`url(#${currentTab.gradientId})`}
+                dot={
+                  history.length <= 2
+                    ? { r: 3, fill: currentTab.color, strokeWidth: 0 }
+                    : false
+                }
                 activeDot={{
                   r: 5,
                   fill: currentTab.color,

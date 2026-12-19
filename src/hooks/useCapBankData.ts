@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { limitToLast, onValue, query, ref, set } from "firebase/database";
+import { get, limitToLast, onValue, query, ref, set } from "firebase/database";
 import {
   RTDB_PATHS,
   getRealtimeDb,
@@ -9,7 +9,10 @@ import {
   missingFirebaseEnvVars,
 } from "@/lib/firebase";
 import {
+  appendRollingHistory,
+  createLiveHistoryPoint,
   getOnlineStatus,
+  mergeInitialHistory,
   normalizeHistory,
   normalizeRealtime,
   normalizeSsr,
@@ -40,6 +43,8 @@ export interface UseCapBankDataResult {
 }
 
 const WAIT_RESPONSE_DURATION_MS = 3000;
+const LIVE_CHART_INTERVAL_MS = 3000;
+const MAX_HISTORY_POINTS = 30;
 
 export function useCapBankData(): UseCapBankDataResult {
   const [realtime, setRealtime] = useState<CapBankRealtime | null>(null);
@@ -53,12 +58,37 @@ export function useCapBankData(): UseCapBankDataResult {
   const [lastCommandAt, setLastCommandAt] = useState<number | null>(null);
 
   const waitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const latestRealtimeRef = useRef<CapBankRealtime | null>(null);
 
+  // Timer evaluasi status ONLINE/OFFLINE setiap 1 detik
   useEffect(() => {
     const interval = setInterval(() => {
       setNowMs(Date.now());
     }, 1000);
     return () => clearInterval(interval);
+  }, []);
+
+  // Rolling buffer interval setiap 3 detik (membaca latestRealtimeRef tanpa reset interval)
+  useEffect(() => {
+    const chartInterval = setInterval(() => {
+      const latest = latestRealtimeRef.current;
+      if (!latest) {
+        return;
+      }
+
+      const now = Date.now();
+      const { online: isDeviceFresh } = getOnlineStatus(latest.waktu, now);
+      if (!isDeviceFresh) {
+        return;
+      }
+
+      const nextPoint = createLiveHistoryPoint(latest, now);
+      setHistory((prev) =>
+        appendRollingHistory(prev, nextPoint, MAX_HISTORY_POINTS),
+      );
+    }, LIVE_CHART_INTERVAL_MS);
+
+    return () => clearInterval(chartInterval);
   }, []);
 
   useEffect(() => {
@@ -82,23 +112,58 @@ export function useCapBankData(): UseCapBankDataResult {
       return;
     }
 
+    let isMounted = true;
     let realtimeLoaded = false;
     let historyLoaded = false;
 
     const markLoaded = () => {
-      if (realtimeLoaded && historyLoaded) {
+      if (isMounted && realtimeLoaded && historyLoaded) {
         setLoading(false);
       }
     };
 
+    // 1. Ambil maksimal 30 data awal dari /capacitor_bank/history sekali saat mount
+    const historyQuery = query(
+      ref(db, RTDB_PATHS.history),
+      limitToLast(MAX_HISTORY_POINTS),
+    );
+    get(historyQuery)
+      .then((snapshot) => {
+        if (!isMounted) return;
+        const initialPoints = normalizeHistory(snapshot.val());
+        setHistory((prev) =>
+          mergeInitialHistory(initialPoints, prev, MAX_HISTORY_POINTS),
+        );
+      })
+      .catch((err: unknown) => {
+        console.error("Error reading initial history node:", err);
+      })
+      .finally(() => {
+        historyLoaded = true;
+        markLoaded();
+      });
+
+    // 2. Listener real-time /capacitor_bank/realtime -> simpan ke ref & update rolling buffer
     const realtimeRef = ref(db, RTDB_PATHS.realtime);
     const unsubscribeRealtime = onValue(
       realtimeRef,
       (snapshot) => {
         realtimeLoaded = true;
+        const now = Date.now();
+        const normalized = normalizeRealtime(snapshot.val());
+
+        latestRealtimeRef.current = normalized;
         setError(null);
-        setRealtime(normalizeRealtime(snapshot.val()));
-        setNowMs(Date.now());
+        setRealtime(normalized);
+        setNowMs(now);
+
+        if (normalized && getOnlineStatus(normalized.waktu, now).online) {
+          const livePoint = createLiveHistoryPoint(normalized, now);
+          setHistory((prev) =>
+            appendRollingHistory(prev, livePoint, MAX_HISTORY_POINTS),
+          );
+        }
+
         markLoaded();
       },
       (err) => {
@@ -109,24 +174,9 @@ export function useCapBankData(): UseCapBankDataResult {
       },
     );
 
-    const historyQuery = query(ref(db, RTDB_PATHS.history), limitToLast(30));
-    const unsubscribeHistory = onValue(
-      historyQuery,
-      (snapshot) => {
-        historyLoaded = true;
-        setHistory(normalizeHistory(snapshot.val()));
-        markLoaded();
-      },
-      (err) => {
-        historyLoaded = true;
-        console.error("Error reading history node:", err);
-        markLoaded();
-      },
-    );
-
     return () => {
+      isMounted = false;
       unsubscribeRealtime();
-      unsubscribeHistory();
     };
   }, []);
 

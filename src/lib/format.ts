@@ -123,6 +123,116 @@ export function formatShortTime(waktu?: string | null): string {
   return trimmed;
 }
 
+/**
+ * Format timestamp epoch saat ini ke waktu WIB (UTC+7) "YYYY-MM-DD HH:MM:SS" dan label "HH:MM:SS".
+ */
+export function formatWibNow(nowMs: number = Date.now()): {
+  waktu: string;
+  label: string;
+} {
+  const wib = new Date(nowMs + 7 * 3_600_000);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const yyyy = wib.getUTCFullYear();
+  const mm = pad(wib.getUTCMonth() + 1);
+  const dd = pad(wib.getUTCDate());
+  const hh = pad(wib.getUTCHours());
+  const min = pad(wib.getUTCMinutes());
+  const ss = pad(wib.getUTCSeconds());
+  return {
+    waktu: `${yyyy}-${mm}-${dd} ${hh}:${min}:${ss}`,
+    label: `${hh}:${min}:${ss}`,
+  };
+}
+
+/**
+ * Membuat titik grafik baru dari snapshot realtime dengan label waktu WIB saat ini.
+ */
+export function createLiveHistoryPoint(
+  realtime: CapBankRealtime,
+  nowMs: number = Date.now(),
+): CapBankHistoryPoint {
+  const { waktu, label } = formatWibNow(nowMs);
+  return {
+    id: `live_${Math.floor(nowMs / 1000)}`,
+    waktu,
+    label,
+    timestamp: nowMs,
+    pf: Number(toNumber(realtime.pf, 0).toFixed(3)),
+    pf_hitung: Number(toNumber(realtime.pf_hitung, realtime.pf).toFixed(3)),
+    daya: Number(toNumber(realtime.daya, 0).toFixed(1)),
+    arus: Number(toNumber(realtime.arus, 0).toFixed(3)),
+    tegangan: Number(toNumber(realtime.tegangan, 0).toFixed(1)),
+    daya_reaktif: Number(toNumber(realtime.daya_reaktif, 0).toFixed(1)),
+    jumlah_ssr: Math.max(0, Math.min(5, Math.round(toNumber(realtime.jumlah_ssr, 0)))),
+  };
+}
+
+function getPointSecondKey(point: CapBankHistoryPoint): string {
+  if (point.timestamp !== null && Number.isFinite(point.timestamp)) {
+    return String(Math.floor(point.timestamp / 1000));
+  }
+  return point.label;
+}
+
+/**
+ * Menambahkan titik baru ke rolling buffer maksimal 30 titik.
+ * Menghindari duplikasi jika sudah ada titik pada detik yang sama.
+ */
+export function appendRollingHistory(
+  prev: CapBankHistoryPoint[],
+  nextPoint: CapBankHistoryPoint,
+  maxPoints = 30,
+): CapBankHistoryPoint[] {
+  const nextKey = getPointSecondKey(nextPoint);
+
+  if (prev.length > 0) {
+    const lastIndex = prev.length - 1;
+    const lastPoint = prev[lastIndex];
+    if (
+      lastPoint &&
+      (getPointSecondKey(lastPoint) === nextKey || lastPoint.label === nextPoint.label)
+    ) {
+      const updated = prev.slice();
+      updated[lastIndex] = nextPoint;
+      return updated.slice(-maxPoints);
+    }
+  }
+
+  return [...prev, nextPoint].slice(-maxPoints);
+}
+
+/**
+ * Menggabungkan data awal dari /history dengan titik live yang mungkin masuk lebih dulu,
+ * menghindari duplikasi pada detik yang sama dan membatasi ke 30 titik terakhir.
+ */
+export function mergeInitialHistory(
+  initialHistory: CapBankHistoryPoint[],
+  existingLive: CapBankHistoryPoint[],
+  maxPoints = 30,
+): CapBankHistoryPoint[] {
+  if (existingLive.length === 0) {
+    return initialHistory.slice(-maxPoints);
+  }
+
+  const bySecond = new Map<string, CapBankHistoryPoint>();
+  for (const point of initialHistory) {
+    bySecond.set(getPointSecondKey(point), point);
+  }
+  for (const point of existingLive) {
+    bySecond.set(getPointSecondKey(point), point);
+  }
+
+  const merged = Array.from(bySecond.values());
+  merged.sort((a, b) => {
+    if (a.timestamp !== null && b.timestamp !== null) {
+      return a.timestamp - b.timestamp;
+    }
+    return a.id.localeCompare(b.id);
+  });
+
+  return merged.slice(-maxPoints);
+}
+
 export function formatDatePart(waktu?: string | null): string {
   if (!waktu || typeof waktu !== "string") {
     return "----/--/--";
