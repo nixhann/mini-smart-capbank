@@ -5,6 +5,7 @@ import { AlertBanners } from "./AlertBanners";
 import { ControlPanel } from "./ControlPanel";
 import { Header } from "./Header";
 import { MetricsGrid } from "./MetricsGrid";
+import { NotificationToggle } from "./NotificationToggle";
 import { PowerFactorCard } from "./PowerFactorCard";
 import { TrendCharts } from "./TrendCharts";
 
@@ -35,6 +36,8 @@ export function Dashboard() {
       />
 
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-4 px-4 py-4 sm:gap-5 sm:px-6 sm:py-6">
+        <NotificationToggle />
+
         <AlertBanners
           realtime={realtime}
           firebaseReady={firebaseReady}
