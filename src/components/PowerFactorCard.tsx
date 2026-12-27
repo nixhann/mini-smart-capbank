@@ -20,56 +20,42 @@ export function PowerFactorCard({ realtime, loading }: PowerFactorCardProps) {
   const isLowPf = isValid && pf > 0 && pf < 0.85;
 
   const barColorClass = !realtime
-    ? "bg-slate-600"
+    ? "bg-slate-300"
     : !isValid
-      ? "bg-rose-500"
+      ? "bg-red-500"
       : isOptimalRange
-        ? "bg-gradient-to-r from-emerald-500 to-teal-300 shadow-[0_0_16px_rgba(16,185,129,0.55)]"
+        ? "bg-blue-600"
         : isLowPf
-          ? "bg-gradient-to-r from-amber-500 to-yellow-400 shadow-[0_0_14px_rgba(245,158,11,0.45)]"
-          : "bg-gradient-to-r from-sky-500 to-emerald-400";
+          ? "bg-amber-500"
+          : "bg-blue-500";
 
   const valueColorClass = !realtime
     ? "text-slate-400"
     : !isValid
-      ? "text-rose-400"
+      ? "text-red-600"
       : isOptimalRange
-        ? "text-emerald-300"
+        ? "text-blue-600"
         : isLowPf
-          ? "text-amber-300"
-          : "text-slate-50";
+          ? "text-amber-600"
+          : "text-slate-900";
 
   const statusMeta = realtime ? getStatusMeta(realtime.status) : null;
 
   return (
-    <section className="industrial-card industrial-grid-bg relative overflow-hidden rounded-3xl p-5 sm:p-6">
-      <div
-        className={`pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full blur-3xl transition-colors duration-500 ${
-          !realtime
-            ? "bg-slate-500/10"
-            : !isValid
-              ? "bg-rose-500/20"
-              : isOptimalRange
-                ? "bg-emerald-500/20"
-                : isLowPf
-                  ? "bg-amber-500/15"
-                  : "bg-sky-500/15"
-        }`}
-      />
-
+    <section className="industrial-card relative overflow-hidden rounded-3xl p-5 sm:p-6">
       <div className="relative flex flex-col gap-5">
         {/* Top Row */}
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-700/80 bg-slate-900/90 text-emerald-400">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-blue-600">
               <Gauge className="h-4 w-4" />
             </div>
             <div>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
                 Power Factor (Cos φ)
               </h2>
-              <p className="text-[11px] text-slate-400/90">
-                Target kompensasi: <span className="font-mono text-emerald-300">0.95 – 1.00</span>
+              <p className="text-[11px] text-slate-500">
+                Target kompensasi: <span className="font-mono font-semibold text-blue-600">0.95 – 1.00</span>
               </p>
             </div>
           </div>
@@ -82,7 +68,7 @@ export function PowerFactorCard({ realtime, loading }: PowerFactorCardProps) {
               {statusMeta.label}
             </span>
           ) : (
-            <span className="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-800/70 px-3 py-1 text-[11px] font-semibold text-slate-400">
+            <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-[11px] font-semibold text-slate-500">
               {loading ? "MEMUAT..." : "NO DATA"}
             </span>
           )}
@@ -97,30 +83,30 @@ export function PowerFactorCard({ realtime, loading }: PowerFactorCardProps) {
               {realtime ? formatNumber(pf, 2) : "--"}
             </span>
             {isOptimalRange && (
-              <span className="inline-flex items-center gap-1 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-xs font-semibold text-emerald-300">
-                <CheckCircle2 className="h-3.5 w-3.5" />
+              <span className="inline-flex items-center gap-1 rounded-lg border border-blue-200 bg-blue-50 px-2 py-0.5 text-xs font-semibold text-blue-700">
+                <CheckCircle2 className="h-3.5 w-3.5 text-blue-600" />
                 Target
               </span>
             )}
           </div>
 
           <div className="grid grid-cols-2 gap-2.5 sm:flex sm:items-center sm:gap-3">
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/75 px-3.5 py-2.5">
-              <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                <Activity className="h-3 w-3 text-sky-400" />
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2.5">
+              <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                <Activity className="h-3 w-3 text-blue-600" />
                 PF Hitung
               </div>
-              <p className="mt-0.5 font-mono text-base font-bold tabular-nums text-slate-100 sm:text-lg">
+              <p className="mt-0.5 font-mono text-base font-bold tabular-nums text-slate-900 sm:text-lg">
                 {realtime ? formatNumber(pfHitung, 3) : "---"}
               </p>
             </div>
 
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/75 px-3.5 py-2.5">
-              <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                <Layers className="h-3 w-3 text-emerald-400" />
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2.5">
+              <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                <Layers className="h-3 w-3 text-blue-600" />
                 SSR Aktif
               </div>
-              <p className="mt-0.5 font-mono text-base font-bold tabular-nums text-slate-100 sm:text-lg">
+              <p className="mt-0.5 font-mono text-base font-bold tabular-nums text-slate-900 sm:text-lg">
                 {realtime ? `${realtime.jumlah_ssr} / 5` : "- / 5"}
               </p>
             </div>
@@ -129,20 +115,20 @@ export function PowerFactorCard({ realtime, loading }: PowerFactorCardProps) {
 
         {/* Progress Bar Toward 0.95 - 1.00 Target Zone */}
         <div className="space-y-2">
-          <div className="relative h-4 w-full overflow-hidden rounded-full border border-slate-700/80 bg-slate-950/90 p-0.5">
+          <div className="relative h-4 w-full overflow-hidden rounded-full border border-slate-200 bg-slate-100 p-0.5">
             {/* Target zone highlight 0.95 - 1.00 */}
             <div
-              className="pointer-events-none absolute inset-y-0 right-0 z-0 w-[5%] bg-emerald-500/25"
+              className="pointer-events-none absolute inset-y-0 right-0 z-0 w-[5%] bg-blue-600/20"
               title="Zona Target 0.95 - 1.00"
             />
             {/* Reference tick 0.85 */}
             <div
-              className="pointer-events-none absolute inset-y-0 left-[85%] z-20 w-[2px] bg-amber-400/70"
+              className="pointer-events-none absolute inset-y-0 left-[85%] z-20 w-[2px] bg-amber-500"
               aria-hidden="true"
             />
             {/* Reference tick 0.95 */}
             <div
-              className="pointer-events-none absolute inset-y-0 left-[95%] z-20 w-[2px] bg-emerald-300/90"
+              className="pointer-events-none absolute inset-y-0 left-[95%] z-20 w-[2px] bg-blue-600"
               aria-hidden="true"
             />
             {/* Actual bar */}
@@ -152,16 +138,16 @@ export function PowerFactorCard({ realtime, loading }: PowerFactorCardProps) {
             />
           </div>
 
-          <div className="relative flex items-center justify-between font-mono text-[10px] text-slate-400">
+          <div className="relative flex items-center justify-between font-mono text-[10px] text-slate-500">
             <span>0.00</span>
-            <span className="hidden text-slate-500 sm:inline">0.50</span>
+            <span className="hidden text-slate-400 sm:inline">0.50</span>
             <div className="flex items-center gap-3">
-              <span className="flex items-center gap-1 text-amber-300/90">
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-amber-400" />
+              <span className="flex items-center gap-1 text-amber-600">
+                <span className="inline-block h-1.5 w-1.5 rounded-full bg-amber-500" />
                 0.85 Min
               </span>
-              <span className="flex items-center gap-1 text-emerald-300">
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              <span className="flex items-center gap-1 font-semibold text-blue-600">
+                <span className="inline-block h-1.5 w-1.5 rounded-full bg-blue-600" />
                 0.95–1.00 Target
               </span>
             </div>
@@ -169,8 +155,8 @@ export function PowerFactorCard({ realtime, loading }: PowerFactorCardProps) {
         </div>
 
         {/* Status Note + Compact Step Bar */}
-        <div className="flex flex-col gap-2 border-t border-slate-800/80 pt-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-slate-400">
+        <div className="flex flex-col gap-2 border-t border-slate-200 pt-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs text-slate-600">
             {statusMeta
               ? statusMeta.description
               : "Menunggu data real-time dari /capacitor_bank/realtime."}
@@ -183,8 +169,8 @@ export function PowerFactorCard({ realtime, loading }: PowerFactorCardProps) {
                   key={index}
                   className={`flex h-6 w-8 items-center justify-center rounded-md border font-mono text-[10px] font-bold transition-all ${
                     isOn
-                      ? "border-emerald-400/50 bg-emerald-500/20 text-emerald-300 shadow-[0_0_10px_rgba(16,185,129,0.22)]"
-                      : "border-slate-800 bg-slate-900/90 text-slate-500"
+                      ? "border-blue-600 bg-blue-600 text-white"
+                      : "border-slate-300 bg-slate-200 text-slate-600"
                   }`}
                   title={`SSR ${index + 1}: ${isOn ? "ON (1)" : "OFF (0)"}`}
                 >

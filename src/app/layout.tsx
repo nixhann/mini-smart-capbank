@@ -20,13 +20,13 @@ export const metadata: Metadata = {
     "Dashboard monitoring faktor daya dan kontrol relay SSR secara real-time untuk Mini Smart Capacitor Bank berbasis ESP32 dan Firebase Realtime Database.",
   appleWebApp: {
     capable: true,
-    statusBarStyle: "black-translucent",
+    statusBarStyle: "default",
     title: "CapBank IoT",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#060b14",
+  themeColor: "#2563EB",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -39,7 +39,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id" className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="font-sans selection:bg-emerald-500/30 selection:text-emerald-100">
+      <body className="bg-slate-100 font-sans text-slate-900 selection:bg-blue-600/20 selection:text-blue-900">
         {children}
       </body>
     </html>

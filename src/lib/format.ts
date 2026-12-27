@@ -349,41 +349,36 @@ export function getStatusMeta(status: CapBankStatus): StatusMeta {
       return {
         label: "OPTIMAL",
         description: "Faktor daya berada dalam rentang target ideal.",
-        badgeClass:
-          "border-emerald-500/40 bg-emerald-500/15 text-emerald-300 shadow-[0_0_16px_rgba(16,185,129,0.18)]",
-        dotClass: "bg-emerald-400",
+        badgeClass: "border-blue-200 bg-blue-50 text-blue-700",
+        dotClass: "bg-blue-600",
       };
     case "NAIK_STEP":
       return {
         label: "NAIK STEP",
         description: "Menambah step kapasitor untuk menaikkan PF.",
-        badgeClass:
-          "border-amber-500/40 bg-amber-500/15 text-amber-300 shadow-[0_0_16px_rgba(245,158,11,0.16)]",
-        dotClass: "bg-amber-400",
+        badgeClass: "border-amber-200 bg-amber-50 text-amber-700",
+        dotClass: "bg-amber-500",
       };
     case "TURUN_STEP":
       return {
         label: "TURUN STEP",
         description: "Mengurangi step kapasitor untuk mencegah over-kompensasi.",
-        badgeClass:
-          "border-sky-500/40 bg-sky-500/15 text-sky-300 shadow-[0_0_16px_rgba(56,189,248,0.16)]",
-        dotClass: "bg-sky-400",
+        badgeClass: "border-sky-200 bg-sky-50 text-sky-700",
+        dotClass: "bg-sky-500",
       };
     case "TUNGGU_STABIL":
       return {
         label: "TUNGGU STABIL",
         description: "Menunggu pembacaan beban dan PF stabil.",
-        badgeClass:
-          "border-slate-500/40 bg-slate-500/15 text-slate-200",
+        badgeClass: "border-slate-200 bg-slate-100 text-slate-700",
         dotClass: "bg-slate-400",
       };
     case "MANUAL":
       return {
         label: "MANUAL",
         description: "Relay SSR dikontrol manual oleh pengguna.",
-        badgeClass:
-          "border-cyan-500/40 bg-cyan-500/15 text-cyan-300 shadow-[0_0_16px_rgba(6,182,212,0.16)]",
-        dotClass: "bg-cyan-400",
+        badgeClass: "border-indigo-200 bg-indigo-50 text-indigo-700",
+        dotClass: "bg-indigo-600",
       };
   }
 }
