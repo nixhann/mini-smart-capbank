@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1D4ED8",
+  themeColor: "#27496D",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -39,7 +39,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id" className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="bg-slate-300 font-sans text-slate-900 selection:bg-blue-700/20 selection:text-blue-900">
+      <body className="bg-[#AEBAC8] font-sans text-[#0F172A] selection:bg-[#27496D]/25 selection:text-[#0F172A]">
         {children}
       </body>
     </html>

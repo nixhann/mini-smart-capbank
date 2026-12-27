@@ -44,8 +44,8 @@ const METRICS: MetricDefinition[] = [
     unit: "V",
     decimals: 1,
     icon: Zap,
-    accentClass: "text-amber-700",
-    iconBgClass: "border-amber-200 bg-amber-100 text-amber-700",
+    accentClass: "text-[#92400E]",
+    iconBgClass: "border-[#94A3B8] bg-[#C0CBD7] text-[#92400E]",
   },
   {
     key: "arus",
@@ -53,8 +53,8 @@ const METRICS: MetricDefinition[] = [
     unit: "A",
     decimals: 3,
     icon: Activity,
-    accentClass: "text-blue-700",
-    iconBgClass: "border-blue-200 bg-blue-100 text-blue-700",
+    accentClass: "text-[#1E3A5F]",
+    iconBgClass: "border-[#94A3B8] bg-[#C0CBD7] text-[#1E3A5F]",
   },
   {
     key: "daya",
@@ -62,8 +62,8 @@ const METRICS: MetricDefinition[] = [
     unit: "W",
     decimals: 1,
     icon: Flame,
-    accentClass: "text-emerald-700",
-    iconBgClass: "border-emerald-200 bg-emerald-100 text-emerald-700",
+    accentClass: "text-[#166534]",
+    iconBgClass: "border-[#94A3B8] bg-[#C0CBD7] text-[#166534]",
   },
   {
     key: "daya_semu",
@@ -71,8 +71,8 @@ const METRICS: MetricDefinition[] = [
     unit: "VA",
     decimals: 1,
     icon: Bolt,
-    accentClass: "text-indigo-700",
-    iconBgClass: "border-indigo-200 bg-indigo-100 text-indigo-700",
+    accentClass: "text-[#1E3A5F]",
+    iconBgClass: "border-[#94A3B8] bg-[#C0CBD7] text-[#1E3A5F]",
   },
   {
     key: "daya_reaktif",
@@ -80,8 +80,8 @@ const METRICS: MetricDefinition[] = [
     unit: "VAR",
     decimals: 1,
     icon: CircleGauge,
-    accentClass: "text-cyan-700",
-    iconBgClass: "border-cyan-200 bg-cyan-100 text-cyan-700",
+    accentClass: "text-[#155E75]",
+    iconBgClass: "border-[#94A3B8] bg-[#C0CBD7] text-[#155E75]",
   },
   {
     key: "frekuensi",
@@ -89,8 +89,8 @@ const METRICS: MetricDefinition[] = [
     unit: "Hz",
     decimals: 1,
     icon: Waves,
-    accentClass: "text-violet-700",
-    iconBgClass: "border-violet-200 bg-violet-100 text-violet-700",
+    accentClass: "text-[#4C1D95]",
+    iconBgClass: "border-[#94A3B8] bg-[#C0CBD7] text-[#4C1D95]",
   },
   {
     key: "energi",
@@ -98,8 +98,8 @@ const METRICS: MetricDefinition[] = [
     unit: "kWh",
     decimals: 3,
     icon: BatteryCharging,
-    accentClass: "text-teal-700",
-    iconBgClass: "border-teal-200 bg-teal-100 text-teal-700",
+    accentClass: "text-[#166534]",
+    iconBgClass: "border-[#94A3B8] bg-[#C0CBD7] text-[#166534]",
     wideOnMobile: true,
   },
 ];
@@ -108,10 +108,10 @@ export function MetricsGrid({ realtime }: MetricsGridProps) {
   return (
     <section aria-label="Metrik Listrik">
       <div className="mb-2.5 flex items-center justify-between px-1">
-        <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-600">
+        <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#334155]">
           Parameter Listrik Real-Time
         </h2>
-        <span className="font-mono text-[11px] font-medium text-slate-600">PZEM-004T</span>
+        <span className="font-mono text-[11px] font-medium text-[#334155]">PZEM-004T</span>
       </div>
 
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
@@ -121,12 +121,12 @@ export function MetricsGrid({ realtime }: MetricsGridProps) {
           return (
             <div
               key={metric.key}
-              className={`industrial-card rounded-2xl p-3.5 transition-colors hover:border-slate-400/70 sm:p-4 ${
+              className={`industrial-card rounded-2xl p-3.5 transition-colors hover:border-[#7E91A8] sm:p-4 ${
                 metric.wideOnMobile ? "col-span-2 sm:col-span-3 lg:col-span-2" : ""
               }`}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="truncate text-[11px] font-medium text-slate-600 sm:text-xs">
+                <span className="truncate text-[11px] font-medium text-[#334155] sm:text-xs">
                   {metric.label}
                 </span>
                 <span
@@ -137,7 +137,7 @@ export function MetricsGrid({ realtime }: MetricsGridProps) {
               </div>
 
               <div className="mt-2.5 flex items-baseline gap-1.5">
-                <span className="font-mono text-xl font-bold tracking-tight tabular-nums text-slate-900 sm:text-2xl">
+                <span className="font-mono text-xl font-bold tracking-tight tabular-nums text-[#0F172A] sm:text-2xl">
                   {realtime ? formatNumber(rawValue, metric.decimals) : "--"}
                 </span>
                 <span className={`font-mono text-xs font-semibold ${metric.accentClass}`}>

@@ -271,22 +271,22 @@ export function NotificationToggle() {
       className="industrial-card rounded-2xl px-4 py-3"
     >
       {supportState === "ios_browser" && (
-        <div className="flex items-start gap-2.5 text-xs leading-relaxed text-amber-800">
-          <Smartphone className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+        <div className="flex items-start gap-2.5 text-xs leading-relaxed text-[#78350F]">
+          <Smartphone className="mt-0.5 h-4 w-4 shrink-0 text-[#92400E]" />
           <p>
             Di iPhone, tambahkan ke Layar Utama dulu lalu buka lewat ikon{" "}
-            <span className="font-semibold text-amber-950">CapBank</span> untuk
+            <span className="font-semibold text-[#0F172A]">CapBank</span> untuk
             mengaktifkan notifikasi.
           </p>
         </div>
       )}
 
       {supportState === "denied" && (
-        <div className="flex items-start gap-2.5 text-xs leading-relaxed text-red-700">
-          <BellOff className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
+        <div className="flex items-start gap-2.5 text-xs leading-relaxed text-[#7F1D1D]">
+          <BellOff className="mt-0.5 h-4 w-4 shrink-0 text-[#7F1D1D]" />
           <p>
             Izin notifikasi ditolak. Buka{" "}
-            <span className="font-semibold text-red-900">
+            <span className="font-semibold text-[#7F1D1D]">
               Pengaturan HP / browser
             </span>{" "}
             lalu izinkan notifikasi untuk situs ini.
@@ -300,8 +300,8 @@ export function NotificationToggle() {
             <div
               className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${
                 subscription
-                  ? "border-blue-300 bg-blue-100 text-blue-700"
-                  : "border-slate-300 bg-slate-200 text-slate-700"
+                  ? "border-[#8DA4BF] bg-[#C2D0E0] text-[#1E3A5F]"
+                  : "border-[#94A3B8] bg-[#C0CBD7] text-[#334155]"
               }`}
             >
               {subscription ? (
@@ -311,17 +311,17 @@ export function NotificationToggle() {
               )}
             </div>
             <div className="min-w-0">
-              <p className="flex items-center gap-1.5 text-xs font-semibold text-slate-900 sm:text-sm">
+              <p className="flex items-center gap-1.5 text-xs font-semibold text-[#0F172A] sm:text-sm">
                 {subscription ? (
                   <>
-                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-blue-700" />
+                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#1E3A5F]" />
                     <span>Notifikasi Aktif</span>
                   </>
                 ) : (
                   <span>Notifikasi Peringatan Push</span>
                 )}
               </p>
-              <p className="truncate text-[11px] text-slate-600">
+              <p className="truncate text-[11px] text-[#334155]">
                 {subscription
                   ? "Peringatan tetap masuk walau aplikasi ditutup."
                   : "Terima alert gangguan langsung di layar HP."}
@@ -335,7 +335,7 @@ export function NotificationToggle() {
                 type="button"
                 onClick={handleDisableNotifications}
                 disabled={busy !== null}
-                className="inline-flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-red-300 hover:bg-red-100 hover:text-red-800 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                className="inline-flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-xl border border-[#94A3B8] bg-[#C0CBD7] px-3 py-1.5 text-xs font-semibold text-[#334155] transition hover:border-[#C28C8C] hover:bg-[#DFC1C1] hover:text-[#7F1D1D] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
               >
                 {busy === "unsubscribing" ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -349,7 +349,7 @@ export function NotificationToggle() {
                 type="button"
                 onClick={handleEnableNotifications}
                 disabled={busy !== null}
-                className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-xl bg-blue-700 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-blue-800 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-xl bg-[#27496D] px-3.5 py-2 text-xs font-bold text-[#E2E8F0] shadow-sm transition hover:bg-[#1E3A5F] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
               >
                 {busy === "subscribing" ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -367,7 +367,7 @@ export function NotificationToggle() {
         <p
           role="status"
           className={`mt-2 flex items-center gap-1.5 text-[11px] ${
-            feedback.type === "success" ? "text-emerald-700" : "text-red-700"
+            feedback.type === "success" ? "text-[#14532D]" : "text-[#7F1D1D]"
           }`}
         >
           {feedback.type === "error" && (

@@ -349,36 +349,36 @@ export function getStatusMeta(status: CapBankStatus): StatusMeta {
       return {
         label: "OPTIMAL",
         description: "Faktor daya berada dalam rentang target ideal.",
-        badgeClass: "border-blue-300 bg-blue-100 text-blue-800",
-        dotClass: "bg-blue-700",
+        badgeClass: "border-[#8DA4BF] bg-[#C2D0E0] text-[#1E3A5F]",
+        dotClass: "bg-[#27496D]",
       };
     case "NAIK_STEP":
       return {
         label: "NAIK STEP",
         description: "Menambah step kapasitor untuk menaikkan PF.",
-        badgeClass: "border-amber-300 bg-amber-100 text-amber-800",
-        dotClass: "bg-amber-600",
+        badgeClass: "border-[#C2A978] bg-[#DFD3B6] text-[#78350F]",
+        dotClass: "bg-[#B45309]",
       };
     case "TURUN_STEP":
       return {
         label: "TURUN STEP",
         description: "Mengurangi step kapasitor untuk mencegah over-kompensasi.",
-        badgeClass: "border-sky-300 bg-sky-100 text-sky-800",
-        dotClass: "bg-sky-600",
+        badgeClass: "border-[#8DA4BF] bg-[#C2D0E0] text-[#155E75]",
+        dotClass: "bg-[#155E75]",
       };
     case "TUNGGU_STABIL":
       return {
         label: "TUNGGU STABIL",
         description: "Menunggu pembacaan beban dan PF stabil.",
-        badgeClass: "border-slate-300 bg-slate-200 text-slate-700",
-        dotClass: "bg-slate-500",
+        badgeClass: "border-[#94A3B8] bg-[#C0CBD7] text-[#334155]",
+        dotClass: "bg-[#475569]",
       };
     case "MANUAL":
       return {
         label: "MANUAL",
         description: "Relay SSR dikontrol manual oleh pengguna.",
-        badgeClass: "border-blue-300 bg-blue-100 text-blue-800",
-        dotClass: "bg-blue-700",
+        badgeClass: "border-[#8DA4BF] bg-[#C2D0E0] text-[#1E3A5F]",
+        dotClass: "bg-[#27496D]",
       };
   }
 }
