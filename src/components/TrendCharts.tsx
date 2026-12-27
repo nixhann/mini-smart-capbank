@@ -37,7 +37,7 @@ const TABS: TabConfig[] = [
     label: "Power Factor",
     shortLabel: "PF",
     unit: "",
-    color: "#2563EB",
+    color: "#1D4ED8",
     gradientId: "pfGradient",
     decimals: 3,
   },
@@ -46,7 +46,7 @@ const TABS: TabConfig[] = [
     label: "Daya Aktif",
     shortLabel: "Daya (W)",
     unit: "W",
-    color: "#0284C7",
+    color: "#0369A1",
     gradientId: "dayaGradient",
     decimals: 1,
   },
@@ -80,8 +80,8 @@ function CustomTooltip({ active, payload, tab }: CustomTooltipProps) {
   const val = typeof entry?.value === "number" ? entry.value : 0;
 
   return (
-    <div className="rounded-xl border border-[#CBD5E1] bg-white px-3 py-2 text-xs shadow-lg">
-      <p className="font-mono text-[10px] text-slate-500">
+    <div className="rounded-xl border border-[#94A3B8] bg-[#F1F5F9] px-3 py-2 text-xs shadow-lg">
+      <p className="font-mono text-[10px] text-slate-600">
         {point?.waktu || point?.label || "--"}
       </p>
       <p className="mt-1 flex items-baseline gap-1.5">
@@ -89,14 +89,14 @@ function CustomTooltip({ active, payload, tab }: CustomTooltipProps) {
           className="inline-block h-2 w-2 rounded-full"
           style={{ backgroundColor: tab.color }}
         />
-        <span className="text-slate-600">{tab.label}:</span>
+        <span className="text-slate-700">{tab.label}:</span>
         <span className="font-mono font-bold text-slate-900">
           {val.toFixed(tab.decimals)}
           {tab.unit ? ` ${tab.unit}` : ""}
         </span>
       </p>
       {tab.id === "pf" && point && (
-        <p className="mt-0.5 pl-3.5 font-mono text-[10px] text-slate-500">
+        <p className="mt-0.5 pl-3.5 font-mono text-[10px] text-slate-600">
           SSR aktif: {point.jumlah_ssr}/5 • Daya: {point.daya.toFixed(1)} W
         </p>
       )}
@@ -130,22 +130,22 @@ export function TrendCharts({ history, loading }: TrendChartsProps) {
     <section className="industrial-card rounded-3xl p-4 sm:p-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-blue-600">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-blue-200 bg-blue-100 text-blue-700">
             <LineChartIcon className="h-4 w-4" />
           </div>
           <div>
             <h2 className="text-sm font-bold tracking-tight text-slate-900 sm:text-base">
               Grafik Tren Riwayat
             </h2>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-slate-600">
               {history.length} / 30 titik • buffer{" "}
-              <code className="font-mono text-slate-700">/history</code> + live 3 dtk
+              <code className="font-mono text-slate-800">/history</code> + live 3 dtk
             </p>
           </div>
         </div>
 
         {/* Segmented Tab Selector */}
-        <div className="grid grid-cols-3 gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1">
+        <div className="grid grid-cols-3 gap-1 rounded-xl border border-slate-300 bg-slate-200 p-1">
           {TABS.map((tab) => {
             const isActive = tab.id === activeTab;
             return (
@@ -155,8 +155,8 @@ export function TrendCharts({ history, loading }: TrendChartsProps) {
                 onClick={() => setActiveTab(tab.id)}
                 className={`min-h-[36px] rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition sm:px-3 sm:text-xs ${
                   isActive
-                    ? "bg-blue-600 text-white shadow-sm"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-blue-700 text-white shadow-sm"
+                    : "text-slate-700 hover:text-slate-900"
                 }`}
               >
                 {tab.shortLabel}
@@ -168,9 +168,9 @@ export function TrendCharts({ history, loading }: TrendChartsProps) {
 
       {/* Compact Summary Strip */}
       {stats && (
-        <div className="mt-4 grid grid-cols-3 gap-2 rounded-2xl border border-slate-200 bg-slate-50 p-2.5 text-center sm:gap-3 sm:p-3">
+        <div className="mt-4 grid grid-cols-3 gap-2 rounded-2xl border border-slate-300 bg-slate-200 p-2.5 text-center sm:gap-3 sm:p-3">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-600">
               Min
             </p>
             <p className="mt-0.5 font-mono text-xs font-bold tabular-nums text-slate-900 sm:text-sm">
@@ -178,8 +178,8 @@ export function TrendCharts({ history, loading }: TrendChartsProps) {
               {currentTab.unit ? ` ${currentTab.unit}` : ""}
             </p>
           </div>
-          <div className="border-x border-slate-200">
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+          <div className="border-x border-slate-300">
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-600">
               Rata-rata
             </p>
             <p className="mt-0.5 font-mono text-xs font-bold tabular-nums text-slate-900 sm:text-sm">
@@ -188,7 +188,7 @@ export function TrendCharts({ history, loading }: TrendChartsProps) {
             </p>
           </div>
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-600">
               Maks
             </p>
             <p className="mt-0.5 font-mono text-xs font-bold tabular-nums text-slate-900 sm:text-sm">
@@ -202,17 +202,17 @@ export function TrendCharts({ history, loading }: TrendChartsProps) {
       {/* Chart Canvas */}
       <div className="mt-4 h-[240px] w-full sm:h-[270px]">
         {!mounted ? (
-          <div className="flex h-full items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 text-xs text-slate-500">
+          <div className="flex h-full items-center justify-center rounded-2xl border border-slate-300 bg-slate-200 text-xs text-slate-600">
             Menyiapkan grafik...
           </div>
         ) : history.length === 0 ? (
-          <div className="flex h-full flex-col items-center justify-center gap-1 rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-4 text-center">
-            <p className="text-sm font-medium text-slate-700">
+          <div className="flex h-full flex-col items-center justify-center gap-1 rounded-2xl border border-dashed border-slate-400 bg-slate-200/70 px-4 text-center">
+            <p className="text-sm font-medium text-slate-800">
               {loading ? "Memuat riwayat..." : "Belum ada data riwayat"}
             </p>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-600">
               Grafik otomatis terisi setelah ESP32 mengirim data ke{" "}
-              <code className="font-mono text-slate-700">/capacitor_bank/history</code>.
+              <code className="font-mono text-slate-800">/capacitor_bank/history</code>.
             </p>
           </div>
         ) : (
@@ -229,18 +229,18 @@ export function TrendCharts({ history, loading }: TrendChartsProps) {
               </defs>
               <CartesianGrid
                 strokeDasharray="3 4"
-                stroke="#E2E8F0"
+                stroke="#CBD5E1"
                 vertical={false}
               />
               <XAxis
                 dataKey="label"
-                tick={{ fill: "#64748B", fontSize: 10, fontFamily: "var(--font-jetbrains-mono)" }}
-                axisLine={{ stroke: "#CBD5E1" }}
+                tick={{ fill: "#475569", fontSize: 10, fontFamily: "var(--font-jetbrains-mono)" }}
+                axisLine={{ stroke: "#94A3B8" }}
                 tickLine={false}
                 minTickGap={28}
               />
               <YAxis
-                tick={{ fill: "#64748B", fontSize: 10, fontFamily: "var(--font-jetbrains-mono)" }}
+                tick={{ fill: "#475569", fontSize: 10, fontFamily: "var(--font-jetbrains-mono)" }}
                 axisLine={false}
                 tickLine={false}
                 width={48}
@@ -262,19 +262,19 @@ export function TrendCharts({ history, loading }: TrendChartsProps) {
                 <>
                   <ReferenceLine
                     y={0.95}
-                    stroke="#2563EB"
+                    stroke="#1D4ED8"
                     strokeDasharray="4 4"
                     strokeOpacity={0.75}
                     label={{
                       value: "0.95",
                       position: "insideTopRight",
-                      fill: "#2563EB",
+                      fill: "#1D4ED8",
                       fontSize: 10,
                     }}
                   />
                   <ReferenceLine
                     y={0.85}
-                    stroke="#F59E0B"
+                    stroke="#D97706"
                     strokeDasharray="4 4"
                     strokeOpacity={0.8}
                     label={{
@@ -301,7 +301,7 @@ export function TrendCharts({ history, loading }: TrendChartsProps) {
                 activeDot={{
                   r: 5,
                   fill: currentTab.color,
-                  stroke: "#FFFFFF",
+                  stroke: "#F1F5F9",
                   strokeWidth: 2,
                 }}
                 isAnimationActive={false}

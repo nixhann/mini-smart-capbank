@@ -7,13 +7,13 @@
 
 :root {
   color-scheme: light;
-  --bg-page: #F1F5F9;
+  --bg-page: #CBD5E1;
   --text-primary: #0F172A;
 }
 
 html,
 body {
-  background-color: #F1F5F9;
+  background-color: #CBD5E1;
   color: #0F172A;
   min-height: 100dvh;
   -webkit-font-smoothing: antialiased;
@@ -22,9 +22,9 @@ body {
 }
 
 .industrial-card {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+  background-color: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.06);
 }
 
 /* Safe area padding for iPhone notch & home indicator */

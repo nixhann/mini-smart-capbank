@@ -349,36 +349,36 @@ export function getStatusMeta(status: CapBankStatus): StatusMeta {
       return {
         label: "OPTIMAL",
         description: "Faktor daya berada dalam rentang target ideal.",
-        badgeClass: "border-blue-200 bg-blue-50 text-blue-700",
-        dotClass: "bg-blue-600",
+        badgeClass: "border-blue-300 bg-blue-100 text-blue-800",
+        dotClass: "bg-blue-700",
       };
     case "NAIK_STEP":
       return {
         label: "NAIK STEP",
         description: "Menambah step kapasitor untuk menaikkan PF.",
-        badgeClass: "border-amber-200 bg-amber-50 text-amber-700",
-        dotClass: "bg-amber-500",
+        badgeClass: "border-amber-300 bg-amber-100 text-amber-800",
+        dotClass: "bg-amber-600",
       };
     case "TURUN_STEP":
       return {
         label: "TURUN STEP",
         description: "Mengurangi step kapasitor untuk mencegah over-kompensasi.",
-        badgeClass: "border-sky-200 bg-sky-50 text-sky-700",
-        dotClass: "bg-sky-500",
+        badgeClass: "border-sky-300 bg-sky-100 text-sky-800",
+        dotClass: "bg-sky-600",
       };
     case "TUNGGU_STABIL":
       return {
         label: "TUNGGU STABIL",
         description: "Menunggu pembacaan beban dan PF stabil.",
-        badgeClass: "border-slate-200 bg-slate-100 text-slate-700",
-        dotClass: "bg-slate-400",
+        badgeClass: "border-slate-300 bg-slate-200 text-slate-700",
+        dotClass: "bg-slate-500",
       };
     case "MANUAL":
       return {
         label: "MANUAL",
         description: "Relay SSR dikontrol manual oleh pengguna.",
-        badgeClass: "border-indigo-200 bg-indigo-50 text-indigo-700",
-        dotClass: "bg-indigo-600",
+        badgeClass: "border-blue-300 bg-blue-100 text-blue-800",
+        dotClass: "bg-blue-700",
       };
   }
 }

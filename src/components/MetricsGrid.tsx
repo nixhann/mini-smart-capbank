@@ -44,8 +44,8 @@ const METRICS: MetricDefinition[] = [
     unit: "V",
     decimals: 1,
     icon: Zap,
-    accentClass: "text-amber-600",
-    iconBgClass: "border-amber-200 bg-amber-50 text-amber-600",
+    accentClass: "text-amber-700",
+    iconBgClass: "border-amber-200 bg-amber-100 text-amber-700",
   },
   {
     key: "arus",
@@ -53,8 +53,8 @@ const METRICS: MetricDefinition[] = [
     unit: "A",
     decimals: 3,
     icon: Activity,
-    accentClass: "text-blue-600",
-    iconBgClass: "border-blue-200 bg-blue-50 text-blue-600",
+    accentClass: "text-blue-700",
+    iconBgClass: "border-blue-200 bg-blue-100 text-blue-700",
   },
   {
     key: "daya",
@@ -62,8 +62,8 @@ const METRICS: MetricDefinition[] = [
     unit: "W",
     decimals: 1,
     icon: Flame,
-    accentClass: "text-emerald-600",
-    iconBgClass: "border-emerald-200 bg-emerald-50 text-emerald-600",
+    accentClass: "text-emerald-700",
+    iconBgClass: "border-emerald-200 bg-emerald-100 text-emerald-700",
   },
   {
     key: "daya_semu",
@@ -71,8 +71,8 @@ const METRICS: MetricDefinition[] = [
     unit: "VA",
     decimals: 1,
     icon: Bolt,
-    accentClass: "text-indigo-600",
-    iconBgClass: "border-indigo-200 bg-indigo-50 text-indigo-600",
+    accentClass: "text-indigo-700",
+    iconBgClass: "border-indigo-200 bg-indigo-100 text-indigo-700",
   },
   {
     key: "daya_reaktif",
@@ -80,8 +80,8 @@ const METRICS: MetricDefinition[] = [
     unit: "VAR",
     decimals: 1,
     icon: CircleGauge,
-    accentClass: "text-cyan-600",
-    iconBgClass: "border-cyan-200 bg-cyan-50 text-cyan-600",
+    accentClass: "text-cyan-700",
+    iconBgClass: "border-cyan-200 bg-cyan-100 text-cyan-700",
   },
   {
     key: "frekuensi",
@@ -89,8 +89,8 @@ const METRICS: MetricDefinition[] = [
     unit: "Hz",
     decimals: 1,
     icon: Waves,
-    accentClass: "text-violet-600",
-    iconBgClass: "border-violet-200 bg-violet-50 text-violet-600",
+    accentClass: "text-violet-700",
+    iconBgClass: "border-violet-200 bg-violet-100 text-violet-700",
   },
   {
     key: "energi",
@@ -98,8 +98,8 @@ const METRICS: MetricDefinition[] = [
     unit: "kWh",
     decimals: 3,
     icon: BatteryCharging,
-    accentClass: "text-teal-600",
-    iconBgClass: "border-teal-200 bg-teal-50 text-teal-600",
+    accentClass: "text-teal-700",
+    iconBgClass: "border-teal-200 bg-teal-100 text-teal-700",
     wideOnMobile: true,
   },
 ];
@@ -108,10 +108,10 @@ export function MetricsGrid({ realtime }: MetricsGridProps) {
   return (
     <section aria-label="Metrik Listrik">
       <div className="mb-2.5 flex items-center justify-between px-1">
-        <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
+        <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-600">
           Parameter Listrik Real-Time
         </h2>
-        <span className="font-mono text-[11px] text-slate-500">PZEM-004T</span>
+        <span className="font-mono text-[11px] font-medium text-slate-600">PZEM-004T</span>
       </div>
 
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
@@ -121,12 +121,12 @@ export function MetricsGrid({ realtime }: MetricsGridProps) {
           return (
             <div
               key={metric.key}
-              className={`industrial-card rounded-2xl p-3.5 transition-colors hover:border-slate-300 sm:p-4 ${
+              className={`industrial-card rounded-2xl p-3.5 transition-colors hover:border-slate-400/70 sm:p-4 ${
                 metric.wideOnMobile ? "col-span-2 sm:col-span-3 lg:col-span-2" : ""
               }`}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="truncate text-[11px] font-medium text-slate-500 sm:text-xs">
+                <span className="truncate text-[11px] font-medium text-slate-600 sm:text-xs">
                   {metric.label}
                 </span>
                 <span
