@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Dashboard monitoring faktor daya dan kontrol relay SSR secara real-time untuk Mini Smart Capacitor Bank berbasis ESP32 dan Firebase Realtime Database.",
     start_url: "/",
     display: "standalone",
-    background_color: "#AEBAC8",
-    theme_color: "#27496D",
+    background_color: "#F4F6F6",
+    theme_color: "#0F9D8E",
     icons: [
       {
         src: "/icon.svg",

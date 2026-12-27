@@ -62,12 +62,12 @@ export function Dashboard() {
         <TrendCharts history={history} loading={loading} />
       </main>
 
-      <footer className="mt-4 border-t border-[#94A3B8] bg-[#C2CCD8] pb-safe">
+      <footer className="mt-4 border-t border-[#E4E9EC] bg-[#FFFFFF] pb-safe">
         <div className="mx-auto flex w-full max-w-5xl flex-col items-center justify-between gap-1.5 px-4 py-4 text-center sm:flex-row sm:px-6 sm:text-left">
-          <p className="text-xs text-[#334155]">
+          <p className="text-xs text-[#7C8794]">
             Mini Smart CapBank • IoT Monitoring &amp; Control
           </p>
-          <p className="text-xs font-semibold tracking-wide text-[#0F172A]">
+          <p className="text-xs font-semibold tracking-wide text-[#1E293B]">
             Nihan • Khalid • Prima
           </p>
         </div>

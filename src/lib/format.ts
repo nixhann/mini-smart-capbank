@@ -349,36 +349,36 @@ export function getStatusMeta(status: CapBankStatus): StatusMeta {
       return {
         label: "OPTIMAL",
         description: "Faktor daya berada dalam rentang target ideal.",
-        badgeClass: "border-[#8DA4BF] bg-[#C2D0E0] text-[#1E3A5F]",
-        dotClass: "bg-[#27496D]",
+        badgeClass: "border-[#B6DFDA] bg-[#E6F5F3] text-[#0D756A]",
+        dotClass: "bg-[#0F9D8E]",
       };
     case "NAIK_STEP":
       return {
         label: "NAIK STEP",
         description: "Menambah step kapasitor untuk menaikkan PF.",
-        badgeClass: "border-[#C2A978] bg-[#DFD3B6] text-[#78350F]",
-        dotClass: "bg-[#B45309]",
+        badgeClass: "border-[#F2D79B] bg-[#FDF3DF] text-[#B87D14]",
+        dotClass: "bg-[#E0A83B]",
       };
     case "TURUN_STEP":
       return {
         label: "TURUN STEP",
         description: "Mengurangi step kapasitor untuk mencegah over-kompensasi.",
-        badgeClass: "border-[#8DA4BF] bg-[#C2D0E0] text-[#155E75]",
-        dotClass: "bg-[#155E75]",
+        badgeClass: "border-[#C6DAF2] bg-[#EAF1FA] text-[#3B6CB7]",
+        dotClass: "bg-[#4E79B8]",
       };
     case "TUNGGU_STABIL":
       return {
         label: "TUNGGU STABIL",
         description: "Menunggu pembacaan beban dan PF stabil.",
-        badgeClass: "border-[#94A3B8] bg-[#C0CBD7] text-[#334155]",
-        dotClass: "bg-[#475569]",
+        badgeClass: "border-[#E4E9EC] bg-[#F5F7F7] text-[#64748B]",
+        dotClass: "bg-[#8A949E]",
       };
     case "MANUAL":
       return {
         label: "MANUAL",
         description: "Relay SSR dikontrol manual oleh pengguna.",
-        badgeClass: "border-[#8DA4BF] bg-[#C2D0E0] text-[#1E3A5F]",
-        dotClass: "bg-[#27496D]",
+        badgeClass: "border-[#C6DAF2] bg-[#EAF1FA] text-[#3B6CB7]",
+        dotClass: "bg-[#4E79B8]",
       };
   }
 }
